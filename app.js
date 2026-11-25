@@ -63,11 +63,11 @@ const STR = {
     cauldronTitle: 'Party Cauldron', cauldronDesc: 'Set the number of guests and every recipe rescales its ingredients.',
     partySize: 'Guests', peopleUnit: '',
     partyNote: n => `All recipe quantities are scaled for ${n} guest(s).`,
-    brewTitle: 'Brew Plan', brewDesc: 'Enter the days until the party and it computes a multi-recipe brew plan that consumes the most expiry-imminent ingredients first, and reports how many ingredients will go to waste unused.',
+    brewTitle: 'Brew Plan', brewDesc: 'Enter the days until the party, and it works out a multi-recipe brew plan that uses up the ingredients closest to expiring first — and puts a number on the ingredients that would otherwise go to waste.',
     brewDaysLabel: 'Days until party', brewDaysUnit: 'd', brewBtn: 'Compute plan',
     brewEmpty: 'No recipe can be brewed within this window.',
     brewPlanHead: n => `Brew plan: ${n} step(s) (scaled to guests)`,
-    brewWaste: c => `Expected waste: ${c} item(s) — expire before the party and cannot be used in the plan`,
+    brewWaste: c => `Expected waste: ${c} item(s) — they expire before the party, so the plan cannot use them`,
     brewWasteNone: 'Expected waste: 0 items — nothing expires before the party.',
     brewUses: 'Uses',
     invTitle: 'Fridge Inventory · Expiry',
@@ -171,7 +171,7 @@ function save(key, value) {
   try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* 저장 실패 시 무시 */ }
 }
 
-let lang = load('pc_lang', 'ko');
+let lang = load('pc_lang', 'en');
 let party = load('pc_party', 2);
 let brewDays = (() => { const v = Number(load('pc_brew_days', 3)); return Number.isFinite(v) ? Math.min(30, Math.max(0, Math.floor(v))) : 3; })();
 let brewComputed = false;

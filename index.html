@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Party Cauldron — 통합 주방 시스템</title>
-<meta name="description" content="입고·유통기한 엔진, 레시피 대조, 장보기 목록, 파티 인원 배율을 하나로 잇는 오프라인 주방 시스템">
+<title>Party Cauldron — Integrated Kitchen System</title>
+<meta name="description" content="One offline kitchen system linking inventory and expiry tracking, recipe matching, shopping lists, and party-size scaling">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,97 +13,97 @@
     <span class="cauldron" aria-hidden="true">🍲</span>
     <div>
       <h1>Party Cauldron</h1>
-      <p data-i18n="tagline">통합 주방 시스템 — 유통기한부터 파티까지</p>
+      <p data-i18n="tagline">Integrated Kitchen System — from expiry dates to parties</p>
     </div>
   </div>
   <div class="top-actions">
     <button id="fontToggle" type="button" aria-pressed="false"><span aria-hidden="true">🔠</span> <span id="fontLabel"></span></button>
     <button id="soundToggle" type="button" aria-pressed="true"><span id="soundIcon" aria-hidden="true">🔊</span> <span id="soundLabel"></span></button>
-    <button id="langToggle" type="button" aria-label="Language">EN</button>
+    <button id="langToggle" type="button" aria-label="Language">한국어</button>
   </div>
 </header>
 
 <main>
-  <!-- 파티 콜드런 -->
+  <!-- Party Cauldron -->
   <section class="card cauldron-card" aria-labelledby="cauldronTitle">
-    <h2 id="cauldronTitle">🎉 <span data-i18n="cauldronTitle">파티 콜드런</span></h2>
-    <p data-i18n="cauldronDesc">먹을 인원을 정하면 모든 레시피의 재료량이 그 인원에 맞게 바뀝니다.</p>
+    <h2 id="cauldronTitle">🎉 <span data-i18n="cauldronTitle">Party Cauldron</span></h2>
+    <p data-i18n="cauldronDesc">Set the number of guests and every recipe rescales its ingredients.</p>
     <div class="slider-row">
-      <label for="partySlider"><span data-i18n="partySize">인원</span>: <strong id="partyValue">2</strong><span data-i18n="peopleUnit">명</span></label>
+      <label for="partySlider"><span data-i18n="partySize">Guests</span>: <strong id="partyValue">2</strong><span data-i18n="peopleUnit"></span></label>
       <input type="range" id="partySlider" min="1" max="20" step="1" value="2">
     </div>
     <p class="hint" id="partyNote"></p>
   </section>
 
-  <!-- 양조 계획 최적화 (Brew Plan) -->
+  <!-- Brew Plan -->
   <section class="card" aria-labelledby="brewTitle">
-    <h2 id="brewTitle">📅 <span data-i18n="brewTitle">양조 계획</span></h2>
-    <p data-i18n="brewDesc">파티까지 남은 일수를 넣으면, 유통기한이 임박한 재료부터 소진하는 순서로 여러 레시피의 양조 계획을 계산하고, 계획에 쓰이지 못해 버려질 재료를 수치로 제시합니다.</p>
+    <h2 id="brewTitle">📅 <span data-i18n="brewTitle">Brew Plan</span></h2>
+    <p data-i18n="brewDesc">Enter the days until the party, and it works out a multi-recipe brew plan that uses up the ingredients closest to expiring first — and puts a number on the ingredients that would otherwise go to waste.</p>
     <div class="slider-row">
-      <label for="brewDays"><span data-i18n="brewDaysLabel">파티까지</span>: <strong id="brewDaysValue">3</strong><span data-i18n="brewDaysUnit">일</span></label>
+      <label for="brewDays"><span data-i18n="brewDaysLabel">Days until party</span>: <strong id="brewDaysValue">3</strong><span data-i18n="brewDaysUnit">d</span></label>
       <input type="number" id="brewDays" min="0" max="30" step="1" value="3">
-      <button type="button" id="brewPlanBtn" class="primary" data-i18n="brewBtn">계획 계산</button>
+      <button type="button" id="brewPlanBtn" class="primary" data-i18n="brewBtn">Compute plan</button>
     </div>
     <div id="brewPlanResult" aria-live="polite"></div>
   </section>
 
-  <!-- 입고·유통기한 엔진 -->
+  <!-- Inventory & expiry engine -->
   <section class="card" aria-labelledby="invTitle">
-    <h2 id="invTitle">🧊 <span data-i18n="invTitle">냉장고 재고 · 유통기한</span></h2>
+    <h2 id="invTitle">🧊 <span data-i18n="invTitle">Fridge Inventory · Expiry</span></h2>
     <form id="addForm" class="add-form">
       <div class="field grow">
-        <label for="ingName" data-i18n="ingName">재료 이름</label>
-        <input id="ingName" list="ingList" autocomplete="off" placeholder="예: 두부">
+        <label for="ingName" data-i18n="ingName">Ingredient</label>
+        <input id="ingName" list="ingList" autocomplete="off" placeholder="e.g. Tofu">
         <datalist id="ingList"></datalist>
       </div>
       <div class="field small">
-        <label for="ingQty" data-i18n="ingQty">수량</label>
+        <label for="ingQty" data-i18n="ingQty">Qty</label>
         <input id="ingQty" type="number" min="0" step="any" value="1">
       </div>
       <div class="field small">
-        <label for="ingUnit" data-i18n="ingUnit">단위</label>
+        <label for="ingUnit" data-i18n="ingUnit">Unit</label>
         <select id="ingUnit">
-          <option>개</option><option>g</option><option>kg</option><option>팩</option><option>모</option>
-          <option>대</option><option>장</option><option>마리</option><option>봉지</option><option>컵</option>
-          <option>큰술</option><option>작은술</option><option>쪽</option><option>조각</option><option>공기</option>
-          <option>ml</option><option>L</option>
+          <option value="개">pcs</option><option value="g">g</option><option value="kg">kg</option><option value="팩">pack(s)</option><option value="모">block(s)</option>
+          <option value="대">stalk(s)</option><option value="장">sheet(s)</option><option value="마리">whole</option><option value="봉지">bag(s)</option><option value="컵">cup(s)</option>
+          <option value="큰술">Tbsp</option><option value="작은술">tsp</option><option value="쪽">clove(s)</option><option value="조각">pc(s)</option><option value="공기">bowl(s)</option>
+          <option value="ml">ml</option><option value="L">L</option>
         </select>
       </div>
       <div class="field">
-        <label for="ingDate" data-i18n="ingDate">입고일</label>
+        <label for="ingDate" data-i18n="ingDate">Date added</label>
         <input id="ingDate" type="date">
       </div>
-      <button type="submit" class="primary" data-i18n="addBtn">재료 넣기</button>
+      <button type="submit" class="primary" data-i18n="addBtn">Add ingredient</button>
     </form>
     <p class="hint form-error" id="formError" hidden></p>
-    <p class="hint" id="seedNote" hidden data-i18n="seedNote">처음 방문이라 샘플 재료가 들어 있습니다. 자유롭게 지우고 쓰세요.</p>
-    <p class="hint" data-i18n="expiryHint">유통기한은 재료별 표준 보관일수로 자동 계산한 참고값입니다.</p>
+    <p class="hint" id="seedNote" hidden data-i18n="seedNote">Sample ingredients were added for your first visit. Feel free to delete them.</p>
+    <p class="hint" data-i18n="expiryHint">Expiry dates are estimates from standard shelf-life values.</p>
     <div id="inventoryList" class="inv-list"></div>
   </section>
 
-  <!-- 레시피 대조 -->
+  <!-- Recipe matching -->
   <section class="card" aria-labelledby="recipeTitle">
-    <h2 id="recipeTitle">👨‍🍳 <span data-i18n="recipeTitle">오늘 뭐 해 먹지?</span></h2>
-    <h3 data-i18n="canMake">지금 만들 수 있어요</h3>
+    <h2 id="recipeTitle">👨‍🍳 <span data-i18n="recipeTitle">What should we cook?</span></h2>
+    <h3 data-i18n="canMake">You can make these now</h3>
     <div id="canMakeList" class="recipe-grid"></div>
-    <h3 data-i18n="almost">조금 모자라요 · 이것만 사면 가능해요</h3>
+    <h3 data-i18n="almost">Just a little short · buy these to make it</h3>
     <div id="almostList" class="recipe-grid"></div>
     <details>
-      <summary data-i18n="allRecipes">전체 레시피 보기</summary>
+      <summary data-i18n="allRecipes">Browse all recipes</summary>
       <div id="allList" class="recipe-grid"></div>
     </details>
   </section>
 
-  <!-- 장보기 목록 -->
+  <!-- Shopping list -->
   <section class="card" aria-labelledby="shopTitle">
-    <h2 id="shopTitle">🛒 <span data-i18n="shopTitle">장보기 목록</span></h2>
+    <h2 id="shopTitle">🛒 <span data-i18n="shopTitle">Shopping List</span></h2>
     <div id="shoppingList" class="shop-list"></div>
-    <button id="clearShopping" type="button" class="ghost" data-i18n="clearBtn">목록 비우기</button>
+    <button id="clearShopping" type="button" class="ghost" data-i18n="clearBtn">Clear list</button>
   </section>
 </main>
 
 <footer>
-  <p data-i18n="footerData">보관일수·레시피는 일반 자료 기반의 참고값입니다. 모든 기록은 이 기기의 브라우저에만 저장되며 서버로 전송되지 않습니다.</p>
+  <p data-i18n="footerData">Shelf-life and recipe data are general reference values. Everything is stored only in this browser — nothing is sent to a server.</p>
   <p>Party Cauldron · Nexus Group · Kiroween 2026</p>
 </footer>
 
