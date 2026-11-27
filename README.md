@@ -120,6 +120,9 @@ To ensure strict compliance with project constraints and open-source standards f
 3. **Structural Compliance**:
    The `/.kiro` specification and steering files built with Kiro sit at the repository root alongside the application files, keeping the open-source codebase organized and ready for public distribution under the MIT License.
 
+4. **Executable Agent Hooks** (added 2026-11-27):
+   The quality gate described in `.kiro/hooks/quality-gate.md` also ships as executable Kiro hook configurations in the same folder — `quality-gate-syntax.kiro.hook` (runs `node --check` on `app.js`/`data.js` at every file edit), `quality-gate-data.kiro.hook` (verifies the data contract on every `data.js` edit: ≥40 recipes, ≥30 shelf-life entries, every ingredient present in the shelf-life table, no duplicate ids, positive quantities), and `quality-gate-presubmit.kiro.hook` (manual pre-submit file check). Both automated commands were run against the current tree when the hooks were added and pass (80 recipes · 57 shelf-life entries · 0 violations).
+
 ## 라이선스
 
 MIT — [LICENSE](LICENSE) 참조.

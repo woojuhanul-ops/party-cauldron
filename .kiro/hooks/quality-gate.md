@@ -3,6 +3,11 @@
 Kiro agent hook으로 운용하는 품질 게이트. 코드나 데이터가 바뀔 때마다 같은 검사가
 자동으로 돌게 해 "검증 없는 제출"을 막는 것이 목적이다.
 
+> 실행 설정 (2026-11-27 보충): 아래 세 훅은 같은 폴더에 실행 가능한 Kiro 훅
+> 설정 파일로도 존재한다 — `quality-gate-syntax.kiro.hook`,
+> `quality-gate-data.kiro.hook`, `quality-gate-presubmit.kiro.hook`.
+> 이 문서는 설계 설명이고, `.kiro.hook` 파일이 실제 실행 설정이다.
+
 ## Hook 1: 파일 저장 시 문법 검사 (fileEdited)
 
 - **트리거**: `data.js` 또는 `app.js` 저장
