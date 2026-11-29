@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Party Cauldron — Integrated Kitchen System</title>
+<meta name="description" content="One offline kitchen system linking inventory and expiry tracking, recipe matching, shopping lists, and party-size scaling">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="cauldron" aria-hidden="true">🍲</span>
+    <div>
+      <h1>Party Cauldron</h1>
+      <p data-i18n="tagline">Integrated Kitchen System — from expiry dates to parties</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button id="fontToggle" type="button" aria-pressed="false"><span aria-hidden="true">🔠</span> <span id="fontLabel"></span></button>
+    <button id="soundToggle" type="button" aria-pressed="true"><span id="soundIcon" aria-hidden="true">🔊</span> <span id="soundLabel"></span></button>
+    <button id="langToggle" type="button" aria-label="Language">Korean</button>
+  </div>
+</header>
+
+<main>
+  <!-- Party Cauldron -->
+  <section class="card cauldron-card" aria-labelledby="cauldronTitle">
+    <h2 id="cauldronTitle">🎉 <span data-i18n="cauldronTitle">Party Cauldron</span></h2>
+    <p data-i18n="cauldronDesc">Set the number of guests and every recipe rescales its ingredients.</p>
+    <div class="slider-row">
+      <label for="partySlider"><span data-i18n="partySize">Guests</span>: <strong id="partyValue">2</strong><span data-i18n="peopleUnit"></span></label>
+      <input type="range" id="partySlider" min="1" max="20" step="1" value="2">
+    </div>
+    <p class="hint" id="partyNote"></p>
+  </section>
+
+  <!-- Brew Plan -->
+  <section class="card" aria-labelledby="brewTitle">
+    <h2 id="brewTitle">📅 <span data-i18n="brewTitle">Brew Plan</span></h2>
+    <p data-i18n="brewDesc">Enter the days until the party, and it works out a multi-recipe brew plan that uses up the ingredients closest to expiring first — and puts a number on the ingredients that would otherwise go to waste.</p>
+    <div class="slider-row">
+      <label for="brewDays"><span data-i18n="brewDaysLabel">Days until party</span>: <strong id="brewDaysValue">3</strong><span data-i18n="brewDaysUnit">d</span></label>
+      <input type="number" id="brewDays" min="0" max="30" step="1" value="3">
+      <button type="button" id="brewPlanBtn" class="primary" data-i18n="brewBtn">Compute plan</button>
+    </div>
+    <div id="brewPlanResult" aria-live="polite"></div>
+  </section>
+
+  <!-- Inventory & expiry engine -->
+  <section class="card" aria-labelledby="invTitle">
+    <h2 id="invTitle">🧊 <span data-i18n="invTitle">Fridge Inventory · Expiry</span></h2>
+    <form id="addForm" class="add-form">
+      <div class="field grow">
+        <label for="ingName" data-i18n="ingName">Ingredient</label>
+        <input id="ingName" list="ingList" autocomplete="off" placeholder="e.g. Tofu">
+        <datalist id="ingList"></datalist>
+      </div>
+      <div class="field small">
+        <label for="ingQty" data-i18n="ingQty">Qty</label>
+        <input id="ingQty" type="number" min="0" step="any" value="1">
+      </div>
+      <div class="field small">
+        <label for="ingUnit" data-i18n="ingUnit">Unit</label>
+        <select id="ingUnit">
+          <option value="개">pcs</option><option value="g">g</option><option value="kg">kg</option><option value="팩">pack(s)</option><option value="모">block(s)</option>
+          <option value="대">stalk(s)</option><option value="장">sheet(s)</option><option value="마리">whole</option><option value="봉지">bag(s)</option><option value="컵">cup(s)</option>
+          <option value="큰술">Tbsp</option><option value="작은술">tsp</option><option value="쪽">clove(s)</option><option value="조각">pc(s)</option><option value="공기">bowl(s)</option>
+          <option value="ml">ml</option><option value="L">L</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="ingDate" data-i18n="ingDate">Date added</label>
+        <input id="ingDate" type="date">
+      </div>
+      <button type="submit" class="primary" data-i18n="addBtn">Add ingredient</button>
+    </form>
+    <p class="hint form-error" id="formError" hidden></p>
+    <p class="hint" id="seedNote" hidden data-i18n="seedNote">Sample ingredients were added for your first visit. Feel free to delete them.</p>
+    <p class="hint" data-i18n="expiryHint">Expiry dates are estimates from standard shelf-life values.</p>
+    <div id="inventoryList" class="inv-list"></div>
+  </section>
+
+  <!-- Recipe matching -->
+  <section class="card" aria-labelledby="recipeTitle">
+    <h2 id="recipeTitle">👨‍🍳 <span data-i18n="recipeTitle">What should we cook?</span></h2>
+    <h3 data-i18n="canMake">You can make these now</h3>
+    <div id="canMakeList" class="recipe-grid"></div>
+    <h3 data-i18n="almost">Just a little short · buy these to make it</h3>
+    <div id="almostList" class="recipe-grid"></div>
+    <details>
+      <summary data-i18n="allRecipes">Browse all recipes</summary>
+      <div id="allList" class="recipe-grid"></div>
+    </details>
+  </section>
+
+  <!-- Shopping list -->
+  <section class="card" aria-labelledby="shopTitle">
+    <h2 id="shopTitle">🛒 <span data-i18n="shopTitle">Shopping List</span></h2>
+    <div id="shoppingList" class="shop-list"></div>
+    <button id="clearShopping" type="button" class="ghost" data-i18n="clearBtn">Clear list</button>
+  </section>
+</main>
+
+<footer>
+  <p data-i18n="footerData">Shelf-life and recipe data are general reference values. Everything is stored only in this browser — nothing is sent to a server.</p>
+  <p>Party Cauldron · Nexus Group · Kiroween 2026 · <a href="https://www.youtube.com/watch?v=I09OunZEIn8">▶ Watch the demo</a> · <a href="https://devpost.com/software/party-cauldron">Contest entry (Devpost)</a></p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+/* Party Cauldron — 통합 주방 시스템 */
+:root {
+  --bg: #fff8f0;
+  --card: #ffffff;
+  --ink: #2d2016;
+  --muted: #6f5b45;
+  --accent: #e85d26;
+  --accent-dark: #c74a1b;
+  --line: #f0e2d4;
+  --ok: #2e9e5b;
+  --warn: #e8930c;
+  --expired: #d93a2b;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 8px 12px;
+  padding: 16px 20px; max-width: 960px; margin: 0 auto;
+}
+.brand { display: flex; gap: 12px; align-items: center; }
+.brand .cauldron { font-size: 40px; }
+.brand h1 { margin: 0; font-size: 24px; color: var(--accent-dark); }
+.brand p { margin: 0; color: var(--muted); font-size: 14px; }
+
+#langToggle {
+  border: 1px solid var(--line); background: var(--card); color: var(--ink);
+  border-radius: 999px; padding: 8px 16px; font-size: 14px; cursor: pointer; min-height: 44px;
+}
+#langToggle:hover { border-color: var(--accent); color: var(--accent-dark); }
+.top-actions { display: flex; gap: 8px; align-items: center; }
+#soundToggle {
+  border: 1px solid var(--line); background: var(--card); color: var(--ink);
+  border-radius: 999px; padding: 8px 14px; font-size: 14px; cursor: pointer; min-height: 44px;
+}
+#soundToggle:hover { border-color: var(--accent); color: var(--accent-dark); }
+#soundToggle[aria-pressed="false"] { color: var(--muted); }
+#fontToggle {
+  border: 1px solid var(--line); background: var(--card); color: var(--ink);
+  border-radius: 999px; padding: 8px 14px; font-size: 14px; cursor: pointer; min-height: 44px;
+}
+#fontToggle:hover { border-color: var(--accent); color: var(--accent-dark); }
+#fontToggle[aria-pressed="false"] { color: var(--muted); }
+
+main { max-width: 960px; margin: 0 auto; padding: 0 16px 24px; display: grid; gap: 16px; }
+
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 20px; box-shadow: 0 1px 3px rgba(120, 72, 20, 0.06);
+}
+.card h2 { margin: 0 0 8px; font-size: 19px; }
+.card h3 { margin: 18px 0 10px; font-size: 15px; color: var(--accent-dark); }
+.hint { color: var(--muted); font-size: 13px; margin: 6px 0; }
+.empty { color: var(--muted); font-size: 14px; padding: 10px 0; }
+
+/* 파티 콜드런 */
+.cauldron-card { background: linear-gradient(135deg, #fff3e4, #ffe7d1); }
+.slider-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 10px; }
+.slider-row label { font-size: 16px; }
+.slider-row strong { font-size: 22px; color: var(--accent-dark); }
+input[type="range"] { flex: 1; min-width: 180px; accent-color: var(--accent); height: 32px; }
+
+/* 입력 폼 */
+.add-form { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; margin: 12px 0 4px; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field.grow { flex: 1; min-width: 140px; }
+.field.small { width: 92px; }
+.field label { font-size: 13px; color: var(--muted); }
+.field input, .field select {
+  padding: 10px; border: 1px solid var(--line); border-radius: 10px; font-size: 15px; background: #fff;
+}
+button.primary {
+  background: var(--accent); color: #fff; border: none; border-radius: 10px;
+  padding: 11px 18px; font-size: 15px; cursor: pointer;
+}
+button.primary:hover { background: var(--accent-dark); }
+button.primary.small { padding: 8px 12px; font-size: 13px; }
+button.ghost {
+  background: transparent; border: 1px solid var(--line); color: var(--muted);
+  border-radius: 10px; padding: 8px 14px; font-size: 13px; cursor: pointer;
+}
+button.ghost:hover { color: var(--expired); border-color: var(--expired); }
+button.ghost.small { padding: 6px 10px; font-size: 13px; }
+
+/* 재고 목록 */
+.inv-list { display: grid; gap: 8px; margin-top: 12px; }
+.inv-item {
+  display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+  border: 1px solid var(--line); border-left: 5px solid var(--ok);
+  border-radius: 10px; padding: 10px 14px;
+}
+.inv-item.warn { border-left-color: var(--warn); }
+.inv-item.expired { border-left-color: var(--expired); background: #fdf1ef; }
+.inv-main { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.inv-qty { color: var(--muted); font-size: 14px; }
+.inv-sub { color: var(--muted); font-size: 13px; flex-basis: 100%; order: 3; }
+.inv-side { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.badge { border-radius: 999px; padding: 3px 10px; font-size: 13px; font-weight: 600; color: #fff; background: var(--ok); }
+.badge-warn { background: var(--warn); }
+.badge-expired { background: var(--expired); }
+.tag { border-radius: 6px; padding: 1px 6px; font-size: 13px; font-weight: 600; }
+.tag-warn { background: #fdf0da; color: #9a6206; }
+
+/* 레시피 */
+.recipe-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.recipe-card { border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: #fffdf9; }
+.recipe-card h4 { margin: 0 0 4px; font-size: 16px; }
+.recipe-meta { margin: 0 0 8px; color: var(--muted); font-size: 13px; }
+.ing-list { margin: 0 0 10px; padding-left: 18px; font-size: 14px; }
+.ing-list li.missing { color: var(--expired); }
+details { margin-top: 14px; }
+summary { cursor: pointer; color: var(--accent-dark); font-size: 14px; padding: 6px 0; }
+
+/* 양조 계획 */
+.brew-steps { margin: 6px 0 10px; padding-left: 22px; font-size: 15px; }
+.brew-steps li { margin-bottom: 4px; }
+#brewDays { padding: 10px; border: 1px solid var(--line); border-radius: 10px; font-size: 15px; width: 92px; background: #fff; }
+
+/* 장보기 */
+.shop-list { display: grid; gap: 6px; margin-bottom: 12px; }
+.shop-item {
+  display: flex; gap: 10px; align-items: center; border: 1px solid var(--line);
+  border-radius: 10px; padding: 10px 14px; font-size: 15px; cursor: pointer;
+}
+.shop-item input { width: 18px; height: 18px; accent-color: var(--accent); }
+
+footer { max-width: 960px; margin: 0 auto; padding: 8px 20px 28px; color: var(--muted); font-size: 13px; }
+footer p { margin: 4px 0; }
+
+@media (max-width: 560px) {
+  .brand { flex: 1 1 170px; min-width: 170px; }
+  .brand h1 { font-size: 20px; }
+  .top-actions { flex-wrap: wrap; }
+  .card { padding: 16px; }
+  .field.small { width: calc(50% - 5px); }
+  .inv-side { margin-left: 0; }
+  .recipe-grid { grid-template-columns: 1fr; }
+}
+
+/* 2026-11-14 점검 반영 */
+.form-error { color: var(--expired); font-weight: 600; }
+.tag-short { background: #fdeeda; color: #8a5205; }
+.ing-list li.short { color: #8a5205; }
+.steps { margin: 0 0 10px; }
+.steps summary { font-size: 13px; padding: 2px 0; }
+.steps ol { margin: 6px 0 4px; padding-left: 20px; font-size: 13px; }
+.steps li { margin-bottom: 4px; }
+button.primary.small:disabled { background: var(--muted); cursor: default; }
+.shop-item { justify-content: space-between; }
+.shop-check { display: flex; gap: 10px; align-items: center; cursor: pointer; flex: 1; }
+.shop-check .done { text-decoration: line-through; color: var(--muted); }
+
+/* 2026-11-14 맛 추가 — 눌림감·미시 피드백 (절제된 범위) */
+button { transition: transform 0.07s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
+button:active { transform: scale(0.96); }
+button.primary:active { background: var(--accent-dark); }
+@keyframes rowFlash {
+  0% { background: #ffedd9; }
+  100% { background: transparent; }
+}
+.inv-item.flash { animation: rowFlash 1.4s ease-out 1; }
+.inv-item.expired.flash { animation-name: rowFlashExpired; }
+@keyframes rowFlashExpired {
+  0% { background: #ffedd9; }
+  100% { background: #fdf1ef; }
+}
+@keyframes celebratePulse {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+.card h3.celebrate { animation: celebratePulse 0.55s ease 1; transform-origin: left center; }
+@media (prefers-reduced-motion: reduce) {
+  button { transition: none; }
+  button:active { transform: none; }
+  .inv-item.flash, .card h3.celebrate { animation: none; }
+}
+
+/* 2026-11-14 N3 — 글씨 크게 모드: 보조·본문 글씨를 한 단계 더 키운다 (기기 설정으로 저장) */
+body.font-large .brand p { font-size: 16px; }
+body.font-large .hint, body.font-large .empty, body.font-large .field label,
+body.font-large .inv-sub, body.font-large .recipe-meta, body.font-large footer,
+body.font-large .steps summary, body.font-large .steps ol { font-size: 15px; }
+body.font-large .tag { font-size: 14px; }
+body.font-large .inv-qty { font-size: 15px; }
+body.font-large .ing-list { font-size: 16px; }
