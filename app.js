@@ -553,7 +553,7 @@ function applyI18n() {
     const key = el.dataset.i18n;
     if (typeof t[key] === 'string') el.textContent = t[key];
   });
-  $('langToggle').textContent = lang === 'en' ? '한국어' : 'EN';
+  $('langToggle').textContent = lang === 'en' ? 'Korean' : 'EN';
   $('partyValue').textContent = party;
   $('partyNote').textContent = t.partyNote(party);
   $('seedNote').hidden = !inventory.some(i => i.seeded);
