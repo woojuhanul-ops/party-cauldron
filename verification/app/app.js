@@ -163,9 +163,54 @@ function canonicalName(raw) {
 }
 
 /* ---------- 상태 ---------- */
+function quarantineCorrupt(key, raw) {
+  try { localStorage.setItem(key + '__corrupt', String(raw)); } catch (e) { /* 격리 실패 시 무시 */ }
+}
 function load(key, fallback) {
-  try { const v = localStorage.getItem(key); return v === null ? fallback : JSON.parse(v); }
-  catch (e) { return fallback; }
+  let v = null;
+  try { v = localStorage.getItem(key); } catch (e) { return fallback; }
+  if (v === null) return fallback;
+  try { return JSON.parse(v); }
+  catch (e) { quarantineCorrupt(key, v); return fallback; }
+}
+/* 배열이어야 하는 키 전용 로드: 파싱 실패·비배열 값은 원본을 격리하고 빈 배열로 복구한다 */
+function loadArray(key) {
+  let raw = null;
+  try { raw = localStorage.getItem(key); } catch (e) { return []; }
+  if (raw === null) return [];
+  let v;
+  try { v = JSON.parse(raw); } catch (e) { quarantineCorrupt(key, raw); return []; }
+  if (!Array.isArray(v)) { quarantineCorrupt(key, raw); return []; }
+  return v;
+}
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+function sanitizeInvItem(i) {
+  if (!i || typeof i !== 'object' || Array.isArray(i)) return null;
+  const name = typeof i.name === 'string' ? i.name.trim() : '';
+  if (!name) return null;
+  const qty = Number(i.qty);
+  const out = {
+    name,
+    qty: Number.isFinite(qty) ? qty : 0,
+    unit: typeof i.unit === 'string' && i.unit ? i.unit : '개',
+    added: typeof i.added === 'string' && DATE_RE.test(i.added) ? i.added : dateStrOffset(0)
+  };
+  if (i.seeded === true) out.seeded = true;
+  return out;
+}
+function sanitizeInventory(v) {
+  if (v === null || v === undefined) return null;
+  if (!Array.isArray(v)) { quarantineCorrupt('pc_inventory', JSON.stringify(v)); return null; }
+  return v.map(sanitizeInvItem).filter(Boolean);
+}
+function sanitizeShopping(v) {
+  if (!Array.isArray(v)) return [];
+  const out = [];
+  v.forEach(s => {
+    if (typeof s === 'string' && s.trim()) out.push({ name: s, done: false });
+    else if (s && typeof s === 'object' && !Array.isArray(s) && typeof s.name === 'string' && s.name.trim()) out.push({ name: s.name, done: s.done === true });
+  });
+  return out;
 }
 function save(key, value) {
   try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* 저장 실패 시 무시 */ }
@@ -224,8 +269,8 @@ function tickThrottled() {
 let uiAct = false;
 let prevCanCount = null;
 let flashRef = null; // 방금 넣은 재고 행 표시용 {name, added, qty, unit}
-let shopping = load('pc_shopping', []).map(s => typeof s === 'string' ? { name: s, done: false } : s);
-let inventory = load('pc_inventory', null);
+let shopping = sanitizeShopping(loadArray('pc_shopping'));
+let inventory = sanitizeInventory(load('pc_inventory', null));
 
 function dateStrOffset(daysAgo) {
   const d = new Date(); d.setDate(d.getDate() - daysAgo);
@@ -269,7 +314,12 @@ function toDateStr(d) {
   const p = n => String(n).padStart(2, '0');
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 }
-function parseDate(s) { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); }
+function parseDate(s) {
+  const str = typeof s === 'string' ? s : '';
+  const [y, m, d] = str.split('-').map(Number);
+  const dt = new Date(y, m - 1, d);
+  return Number.isNaN(dt.getTime()) ? today() : dt;
+}
 function today() { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); }
 function expiryInfo(item) {
   const entry = SHELF_LIFE[item.name];

@@ -65,10 +65,13 @@ async function newPage(state) {
           if (state.shopping !== undefined) ls.setItem('pc_shopping', JSON.stringify(state.shopping));
           if (state.party !== undefined) ls.setItem('pc_party', JSON.stringify(state.party));
           if (state.lang !== undefined) ls.setItem('pc_lang', JSON.stringify(state.lang));
+          else ls.setItem('pc_lang', JSON.stringify('ko')); // 기준선 고정 (2026-11-29 수리): 이 스위트의 케이스는 한국어 표면 기준으로 작성됐다. 앱 기본 언어가 영어로 바뀐 뒤에도 케이스가 현행 표면을 지키도록, 언어를 명시하지 않은 케이스는 한국어로 고정한다. 언어를 명시한 케이스(EN 모드 검사)는 그 값을 그대로 쓴다.
           if (state.sound !== undefined) ls.setItem('pc_sound', JSON.stringify(state.sound));
           if (state.seeded !== undefined) ls.setItem('pc_seeded', JSON.stringify(state.seeded));
           else if (state.inventory !== undefined) ls.setItem('pc_seeded', 'true');
         } catch (e) {}
+      } else {
+        try { w.localStorage.setItem('pc_lang', JSON.stringify('ko')); } catch (e) {}
       }
     },
   });

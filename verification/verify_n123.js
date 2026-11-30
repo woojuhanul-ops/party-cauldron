@@ -57,6 +57,7 @@ async function newPage(state) {
           if (state.shopping !== undefined) ls.setItem('pc_shopping', JSON.stringify(state.shopping));
           if (state.party !== undefined) ls.setItem('pc_party', JSON.stringify(state.party));
           if (state.lang !== undefined) ls.setItem('pc_lang', JSON.stringify(state.lang));
+          else ls.setItem('pc_lang', JSON.stringify('ko')); // 기준선 고정 (2026-11-29): regress.js와 같은 사유 — 언어를 명시하지 않은 케이스는 한국어 표면 기준
           if (state.sound !== undefined) ls.setItem('pc_sound', JSON.stringify(state.sound));
           if (state.font !== undefined) ls.setItem('pc_font', JSON.stringify(state.font));
           if (state.seeded !== undefined) ls.setItem('pc_seeded', JSON.stringify(state.seeded));

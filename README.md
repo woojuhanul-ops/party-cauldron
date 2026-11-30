@@ -23,7 +23,7 @@ external API. Four files, that is all.*
 5. **양조 계획 (Brew Plan)** — 파티까지 남은 일수를 넣으면, 유통기한이 임박한 재료부터
    소진하는 순서로 여러 레시피의 양조 순서를 계산하고(선입선출 소진, 인원 배율 반영),
    파티 전에 만료돼 계획에 쓸 수 없는 재료를 예상 폐기로 수치화해 제시합니다.
-6. **한/영 전환 + 모바일 반응형** — 한국어가 기본입니다.
+6. **한/영 전환 + 모바일 반응형** — 영어가 기본입니다.
 
 ### Features (English translation of the section above)
 
@@ -43,7 +43,7 @@ external API. Four files, that is all.*
    multiple recipes to use up the most urgent ingredients first (first-in,
    first-out consumption, serving scaling applied), and quantifies ingredients
    that will expire before the party and cannot be used as expected waste.
-6. **Korean/English toggle + mobile responsive** — Korean is the default
+6. **Korean/English toggle + mobile responsive** — English is the default
    language.
 
 ## 실행 방법

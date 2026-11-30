@@ -1,0 +1,1 @@
+{"dependencies":{"jsdom":"24.1.3"},"description":"Verification harness for Party Cauldron (audit3 / regress / verify_n123). Pins the jsdom version the published figures were reproduced with.","name":"party-cauldron-verification","private":true,"version":"1.0.0"}
